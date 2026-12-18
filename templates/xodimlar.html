@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab xodimlari</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>🏫 MAKTAB PORTALI</h2>
+    <nav>
+        <a href="index.html">🏠 Bosh sahifa</a>
+        <a href="tuzilma.html">🏢 Tashkiliy tuzilma</a>
+        <a class="active" href="xodimlar.html">👨‍🏫 Xodimlar</a>
+        <a href="murojaat.html">👨‍👩‍👧 Ota-onalar murojaati</a>
+        <a href="murojaatlar.html">📋 Murojaatlar ro‘yxati</a>
+        <a href="sozlamalar.html">⚙️ Sozlamalar</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+    <h1>Maktab xodimlari</h1>
+    <p>Maktab xodimlari haqidagi ma'lumotlar bazasi.</p>
+
+    <div class="card">
+        <h3>🔎 Xodimni qidirish</h3>
+        <input
+            type="text"
+            id="search"
+            placeholder="F.I.Sh. yoki lavozim bo‘yicha qidiring..."
+            style="width:100%; padding:13px; margin-top:15px; border-radius:8px;"
+            onkeyup="searchStaff()"
+        >
+    </div>
+
+    <div class="card" style="margin-top:25px;">
+        <h3>📋 Xodimlar ro‘yxati</h3>
+
+        <div style="overflow-x:auto;">
+            <table width="100%" cellpadding="14" style="margin-top:15px; text-align:left;">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>F.I.Sh.</th>
+                        <th>Lavozimi</th>
+                        <th>Telefon</th>
+                    </tr>
+                </thead>
+                <tbody id="staffList">
+                    <tr>
+                        <td>1</td>
+                        <td>Xodjayeva Muqaddas Taxirovna</td>
+                        <td>Maktab direktori</td>
+                        <td>+998 90 000 00 00</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Abdisalomov Sardor Sayfiyevich</td>
+                        <td>O‘qituvchi</td>
+                        <td>+998 91 000 00 00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+function searchStaff() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#staffList tr");
+
+    rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(input)
+            ? ""
+            : "none";
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ota-onalar murojaati</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>🏫 MAKTAB PORTALI</h2>
+    <nav>
+        <a href="index.html">🏠 Bosh sahifa</a>
+        <a href="tuzilma.html">🏢 Tashkiliy tuzilma</a>
+        <a href="xodimlar.html">👨‍🏫 Xodimlar</a>
+        <a class="active" href="murojaat.html">👨‍👩‍👧 Ota-onalar murojaati</a>
+        <a href="murojaatlar.html">📋 Murojaatlar ro‘yxati</a>
+        <a href="sozlamalar.html">⚙️ Sozlamalar</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+    <h1>Ota-onalar murojaati</h1>
+    <p>Maktab ma'muriyatiga elektron murojaat yuborish.</p>
+
+    <div class="card">
+        <h3>📩 Yangi murojaat yuborish</h3>
+
+        
+<form id="appealForm" method="POST" action="/murojaat">
+
+    <label>Ota-onaning F.I.Sh.</label>
+    <input type="text" name="parentName" id="parentName" required
+        placeholder="F.I.Sh. kiriting">
+
+    <label>Telefon raqami</label>
+    <input type="tel" name="phone" id="phone" required
+        placeholder="+998 90 123 45 67">
+
+    <label>O‘quvchining F.I.Sh.</label>
+    <input type="text" name="studentName" id="studentName" required
+        placeholder="O‘quvchi F.I.Sh.">
+
+    <label>Sinf</label>
+    <input type="text" name="studentClass" id="studentClass" required
+        placeholder="Masalan: 7-A">
+
+    <label>Murojaat yo‘nalishi</label>
+    <select name="category" id="category" required>
+        <option value="">Tanlang</option>
+        <option>Ta'lim sifati</option>
+        <option>O‘quvchi masalasi</option>
+        <option>O‘qituvchi faoliyati</option>
+        <option>Moddiy-texnik masala</option>
+        <option>Boshqa masalalar</option>
+    </select>
+
+    <label>Murojaat mazmuni</label>
+    <textarea name="message" id="message" rows="6" required
+        placeholder="Murojaatingizni yozing..."></textarea>
+
+    <button type="submit">Murojaatni yuborish</button>
+
+</form>
+
+
+        <p id="result"></p>
+    </div>
+
+</main>
+
+
+<script>
+    document.getElementById("appealForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+    
+        let appeals = JSON.parse(localStorage.getItem("appeals") || "[]");
+    
+        let appeal = {
+            parent: document.getElementById("parentName").value,
+            phone: document.getElementById("phone").value,
+            student: document.getElementById("studentName").value,
+            className: document.getElementById("studentClass").value,
+            category: document.getElementById("category").value,
+            message: document.getElementById("message").value,
+            status: "Kutilmoqda"
+        };
+    
+        appeals.push(appeal);
+    
+        localStorage.setItem("appeals", JSON.stringify(appeals));
+    
+        document.getElementById("result").innerText =
+            "Murojaatingiz muvaffaqiyatli saqlandi!";
+    
+        this.reset();
+    });
+    </script>
+    
+
+</body>
+</html>

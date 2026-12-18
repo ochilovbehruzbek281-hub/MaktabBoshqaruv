@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab boshqaruv portali</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- CHAP MENYU -->
+    <aside class="sidebar">
+        <h2>🏫 MAKTAB PORTALI</h2>
+
+        <nav>
+            <a class="active" href="index.html">🏠 Bosh sahifa</a>
+            <a href="tuzilma.html">🏢 Tashkiliy tuzilma</a>
+            <a href="xodimlar.html">👨‍🏫 Xodimlar</a>
+            <a href="murojaat.html">👨‍👩‍👧 Ota-onalar murojaati</a>
+            <a href="murojaatlar.html">📋 Murojaatlar ro‘yxati</a>
+            <a href="sozlamalar.html">⚙️ Sozlamalar</a>
+        </nav>
+    </aside>
+
+
+    <!-- ASOSIY QISM -->
+    <main class="content">
+
+        <header>
+            <h1>Maktab boshqaruv paneli</h1>
+            <p>Yagona elektron boshqaruv va nazorat tizimi</p>
+        </header>
+
+
+        <!-- STATISTIKA -->
+        <section class="cards">
+
+            <div class="card">
+                <h3>👨‍🏫 Xodimlar</h3>
+                <h1>0</h1>
+                <p>Jami xodimlar</p>
+            </div>
+
+            <div class="card">
+                <h3>👨‍🎓 O‘quvchilar</h3>
+                <h1>0</h1>
+                <p>Jami o‘quvchilar</p>
+            </div>
+
+            <div class="card">
+                <h3>📩 Murojaatlar</h3>
+                <h1>0</h1>
+                <p>Kelgan murojaatlar</p>
+            </div>
+
+        </section>
+
+
+        <!-- TEZKOR BO‘LIMLAR -->
+        <h2 style="margin-top:35px; margin-bottom:20px;">
+            Boshqaruv bo‘limlari
+        </h2>
+
+        <section class="cards">
+
+            <a href="tuzilma.html" class="card" style="text-decoration:none;">
+                <h3>🏢 Tashkiliy tuzilma</h3>
+                <p>Maktab rahbariyati va xodimlar ierarxiyasi.</p>
+            </a>
+
+            <a href="xodimlar.html" class="card" style="text-decoration:none;">
+                <h3>👨‍🏫 Xodimlar</h3>
+                <p>Maktab xodimlari ma'lumotlari.</p>
+            </a>
+
+            <a href="murojaat.html" class="card" style="text-decoration:none;">
+                <h3>📩 Ota-onalar murojaati</h3>
+                <p>Elektron murojaat yuborish.</p>
+            </a>
+
+        </section>
+
+
+        <!-- SO‘NGGI MUROJAATLAR -->
+        <section class="card" style="margin-top:30px;">
+
+            <h3>📋 So‘nggi murojaatlar</h3>
+
+            <p>Hozircha murojaatlar mavjud emas.</p>
+
+        </section>
+
+
+        <footer style="margin-top:40px;">
+            <p>© 2026 Maktab boshqaruv portali</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

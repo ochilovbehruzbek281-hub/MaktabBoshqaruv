@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murojaatlar boshqaruvi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>🏫 MAKTAB PORTALI</h2>
+    <nav>
+        <a href="index.html">🏠 Bosh sahifa</a>
+        <a href="tuzilma.html">🏢 Tashkiliy tuzilma</a>
+        <a href="xodimlar.html">👨‍🏫 Xodimlar</a>
+        <a href="murojaat.html">👨‍👩‍👧 Ota-onalar murojaati</a>
+        <a class="active" href="murojaatlar.html">📋 Murojaatlar ro‘yxati</a>
+        <a href="sozlamalar.html">⚙️ Sozlamalar</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+    <h1>Murojaatlarni boshqarish</h1>
+    <p>Ota-onalardan kelib tushgan murojaatlar.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📩 Jami murojaatlar</h3>
+            <h1 id="total">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>⏳ Ko‘rib chiqilmoqda</h3>
+            <h1 id="pending">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>✅ Hal etilgan</h3>
+            <h1 id="completed">0</h1>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:25px;">
+        <h3>📋 Murojaatlar jadvali</h3>
+
+        <div style="overflow-x:auto;">
+            <input type="text" id="searchAppeal"
+placeholder="Murojaatni qidirish..."
+oninput="loadAppeals()">
+            <table width="100%" cellpadding="12" style="margin-top:20px;text-align:left;">
+                <thead>
+                    <tr>
+                        <th>Ota-ona</th>
+                        <th>Telefon</th>
+                        <th>O‘quvchi</th>
+                        <th>Sinf</th>
+                        <th>Murojaat</th>
+                        <th>Holat</th>
+                        <th>Amal</th>
+                    </tr>
+                </thead>
+                <tbody id="appealList">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+function loadAppeals() {
+    let appeals = JSON.parse(localStorage.getItem("appeals") || "[]");
+
+    document.getElementById("total").innerText = appeals.length;
+
+    document.getElementById("pending").innerText =
+        appeals.filter(a => a.status === "Kutilmoqda").length;
+
+    document.getElementById("completed").innerText =
+        appeals.filter(a => a.status === "Hal etildi").length;
+
+    let table = document.getElementById("appealList");
+    table.innerHTML = "";
+
+    appeals.forEach((a, i) => {
+        let searchText = document.getElementById("searchAppeal").value.toLowerCase();
+
+let text = (
+    a.parent + " " +
+    a.phone + " " +
+    a.student + " " +
+    a.className + " " +
+    a.message
+).toLowerCase();
+
+if (!text.includes(searchText)) return;
+        let row = document.createElement("tr");
+
+        [a.parent, a.phone, a.student, a.className, a.message].forEach(value => {
+            let cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        let statusCell = document.createElement("td");
+        let select = document.createElement("select");
+
+        ["Kutilmoqda", "Ko‘rib chiqilmoqda", "Hal etildi"].forEach(status => {
+            let option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            select.appendChild(option);
+        });
+
+        select.value = a.status || "Kutilmoqda";
+
+        select.onchange = function() {
+            appeals[i].status = this.value;
+            localStorage.setItem("appeals", JSON.stringify(appeals));
+            let oldCount = localStorage.getItem("oldAppealCount") || 0;
+let currentCount = JSON.parse(localStorage.getItem("appeals") || "[]").length;
+
+if (currentCount > oldCount) {
+    alert("Yangi murojaat kelib tushdi!");
+}
+
+localStorage.setItem("oldAppealCount", currentCount);
+            loadAppeals();
+        };
+
+        statusCell.appendChild(select);
+        row.appendChild(statusCell);
+        table.appendChild(row);
+    });
+}
+
+
+function loadAppeals() {
+    let appeals = JSON.parse(localStorage.getItem("appeals") || "[]");
+
+    document.getElementById("total").innerText = appeals.length;
+    document.getElementById("pending").innerText =
+        appeals.filter(a => a.status === "Kutilmoqda").length;
+    document.getElementById("completed").innerText =
+        appeals.filter(a => a.status === "Hal etildi").length;
+
+    let table = document.getElementById("appealList");
+    table.innerHTML = "";
+
+    appeals.forEach((a, i) => {
+        let row = document.createElement("tr");
+
+        [a.parent, a.phone, a.student, a.className, a.message].forEach(value => {
+            let cell = document.createElement("td");
+            cell.textContent = value || "";
+            row.appendChild(cell);
+        });
+
+        let statusCell = document.createElement("td");
+        let select = document.createElement("select");
+
+        ["Kutilmoqda", "Ko‘rib chiqilmoqda", "Hal etildi"].forEach(status => {
+            let option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            select.appendChild(option);
+        });
+
+        select.value = a.status || "Kutilmoqda";
+
+        select.onchange = function() {
+            appeals[i].status = this.value;
+            localStorage.setItem("appeals", JSON.stringify(appeals));
+            loadAppeals();
+        };
+
+        statusCell.appendChild(select);
+        row.appendChild(statusCell);
+
+        let replyCell = document.createElement("td");
+        let replyButton = document.createElement("button");
+
+        replyButton.textContent = "Javob berish";
+
+        replyButton.onclick = function() {
+            let reply = prompt("Murojaatga javob yozing:");
+            if (reply && reply.trim()) {
+                appeals[i].reply = reply.trim();
+                localStorage.setItem("appeals", JSON.stringify(appeals));
+                loadAppeals();
+            }
+        };
+
+        replyCell.appendChild(replyButton);
+
+        let replyText = document.createElement("p");
+        replyText.textContent = a.reply || "Javob yo‘q";
+        replyCell.appendChild(replyText);
+
+        row.appendChild(replyCell);
+        let deleteCell = document.createElement("td");
+let deleteButton = document.createElement("button");
+
+deleteButton.textContent = "O‘chirish";
+deleteButton.onclick = function() {
+    if (confirm("Ushbu murojaatni o‘chirmoqchimisiz?")) {
+        appeals.splice(i, 1);
+        localStorage.setItem("appeals", JSON.stringify(appeals));
+        loadAppeals();
+    }
+};
+
+deleteCell.appendChild(deleteButton);
+row.appendChild(deleteCell);
+        table.appendChild(row);
+    });
+}
+
+loadAppeals();
+</script>

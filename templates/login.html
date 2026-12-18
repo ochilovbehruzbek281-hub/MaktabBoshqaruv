@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator kirish</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="content" style="margin:auto; max-width:500px; width:100%;">
+
+    <div class="card">
+        <h1 style="text-align:center;">🏫</h1>
+
+        <h2 style="text-align:center;">Administrator tizimi</h2>
+
+        <p style="text-align:center;">
+            Maktab boshqaruv portaliga kirish
+        </p>
+
+        <form id="loginForm">
+
+            <label>Login</label>
+            <input type="text" id="username"
+                placeholder="Loginni kiriting" required>
+
+            <label>Parol</label>
+            <input type="password" id="password"
+                placeholder="Parolni kiriting" required>
+
+            <button type="submit" style="width:100%;">
+                Tizimga kirish
+            </button>
+
+        </form>
+
+        <p id="error" style="color:#f87171;"></p>
+    </div>
+
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let login = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (login === "admin" && password === "12345") {
+        window.location.href = "murojaatlar.html";
+    } else {
+        document.getElementById("error").innerText =
+            "Login yoki parol noto‘g‘ri!";
+    }
+});
+</script>
+
+</body>
+</html>

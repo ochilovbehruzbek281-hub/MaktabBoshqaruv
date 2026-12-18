@@ -1,0 +1,5 @@
+maktab.db
+__pycache__/
+venv/
+.venv/
+.env
